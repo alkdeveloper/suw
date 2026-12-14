@@ -74,7 +74,7 @@ export async function generateMetadata({
   const { locale } = await params;
   const page = await getContactPage(locale);
   return createLocalizedPageMetadata(locale, {
-    title: page.meta_title || "",
+    title: page.meta_title || (locale === "tr" ? "İletişim" : "Contact"),
     description: page.meta_description || "",
     path: "/contact",
     image: page.info_image ?? undefined,

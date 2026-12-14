@@ -121,15 +121,21 @@
   gap: 24px;
 }
 
+.home-activity-slider__card-bottom > div {
+  min-width: 0;
+  flex: 1;
+}
+
 .home-activity-slider__label {
-  max-width: 80%;
+  max-width: 100%;
   margin: 0;
+  overflow-wrap: anywhere;
   white-space: pre-line;
   font-family: var(--font-active), sans-serif;
-  font-size: clamp(30px, 3vw, 52px);
+  font-size: clamp(20px, 1.9vw, 32px);
   font-weight: 650;
   line-height: 0.96;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.02em;
   text-transform: uppercase;
 }
 
@@ -229,7 +235,7 @@
   }
 
   .home-activity-slider__label {
-    font-size: 34px;
+    font-size: 26px;
   }
 
   .home-activity-slider__arrow {

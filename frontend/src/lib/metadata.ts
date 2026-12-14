@@ -17,7 +17,13 @@ type CreatePageMetadataOptions = {
 
 export function formatPageTitle(title: string) {
   const value = title.trim();
-  return !value || value === SITE_NAME ? SITE_NAME : `${value} | ${SITE_NAME}`;
+  const brandSuffix = `| ${SITE_NAME}`;
+
+  return !value || value === SITE_NAME
+    ? SITE_NAME
+    : value.endsWith(brandSuffix)
+      ? value
+      : `${value} ${brandSuffix}`;
 }
 
 export function absoluteUrl(pathOrUrl: string) {
