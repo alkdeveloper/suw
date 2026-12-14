@@ -101,7 +101,7 @@ export function SuwCustomWorkwearSection({ ctaHref, ctaLabel, description, items
         <div className="suw-custom-workwear__cards">
           {visibleItems.map((item) => (
             <article className="suw-custom-workwear__card" key={item.id}>
-              {item.imageSrc ? <div className="suw-custom-workwear__card-visual"><img alt={item.title} className="suw-custom-workwear__image" src={item.imageSrc} /></div> : null}
+              {item.imageSrc ? <div className="suw-custom-workwear__card-visual"><img alt={item.title} className="suw-custom-workwear__image" decoding="async" loading="lazy" src={item.imageSrc} /></div> : null}
               <div className="suw-custom-workwear__card-content"><span className="suw-custom-workwear__number">{item.id}</span><div>{item.title ? <h3>{item.title}</h3> : null}{item.description ? <p>{item.description}</p> : null}</div></div>
             </article>
           ))}
@@ -136,6 +136,8 @@ function LegacySuwCustomWorkwearSection() {
           <img
             alt={content.imageAlt}
             className="suw-custom-workwear__image"
+            decoding="async"
+            loading="lazy"
             src={resolvePublicAssetPath("/images/mock/custom-workwear.jpg")}
           />
 

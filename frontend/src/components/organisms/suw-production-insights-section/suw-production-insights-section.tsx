@@ -74,7 +74,7 @@ export function SuwProductionInsightsSection({ title, description, items = [], l
                 >
                   <span className="suw-production-insights__flip-inner">
                     <span className="suw-production-insights__face suw-production-insights__face--front">
-                      {item.image ? <img alt={item.title} className="suw-production-insights__image" src={resolveAssetUrl(item.image)} /> : <span aria-hidden="true" className="suw-production-insights__image-placeholder" />}
+                      {item.image ? <img alt={item.title} className="suw-production-insights__image" decoding="async" loading="lazy" src={resolveAssetUrl(item.image)} /> : <span aria-hidden="true" className="suw-production-insights__image-placeholder" />}
                       <span className="suw-production-insights__front-content">
                         <span className="suw-production-insights__number">{String(index + 1).padStart(2, "0")}</span>
                         <span className="suw-production-insights__card-copy">

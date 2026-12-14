@@ -5,11 +5,21 @@
   align-items: center;
   overflow: hidden;
   padding: 150px 5vw 70px;
-  background-color: var(--color-dark-surface);
-  background-image: var(--hero-image);
-  background-position: center;
-  background-size: cover;
+  background-color: #4a4a4a;
   color: var(--color-brand-primary);
+}
+
+.media {
+  position: absolute;
+  inset: 0;
+}
+
+.media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
 }
 
 .content { position: relative; z-index: 1; max-width: min(980px, 88vw); }
@@ -25,6 +35,6 @@
 }
 
 @media (max-width: 767px) {
-  .hero { padding: 112px 20px 40px; background-image: var(--hero-image-mobile, var(--hero-image)); }
+  .hero { padding: 112px 20px 40px; }
   .content { max-width: 100%; }
 }

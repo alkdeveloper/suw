@@ -3,7 +3,7 @@
   isolation: isolate;
   min-height: 100svh;
   overflow: hidden;
-  background: var(--color-dark-surface);
+  background: #4a4a4a;
   color: var(--color-brand-primary);
 }
 
@@ -11,12 +11,16 @@
   position: absolute;
   inset: 0;
   z-index: -3;
-  background-image: var(--home-hero-bg);
-  background-position: 58% center;
-  background-size: cover;
-  background-repeat: no-repeat;
   transform: scale(1.01);
   opacity: 1;
+}
+
+.home-hero__background img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 58% center;
 }
 
 .home-hero__overlay {
@@ -192,7 +196,9 @@
 
 @media (max-width: 1023px) {
   .home-hero__background {
-    background-position: 62% center;
+    img {
+      object-position: 62% center;
+    }
   }
 
   .home-hero__overlay {
@@ -231,8 +237,9 @@
   }
 
   .home-hero__background {
-    background-image: var(--home-hero-bg-mobile, var(--home-hero-bg));
-    background-position: 66% center;
+    img {
+      object-position: 66% center;
+    }
   }
 
   .home-hero__overlay {

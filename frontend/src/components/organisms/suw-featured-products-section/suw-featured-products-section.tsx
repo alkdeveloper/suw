@@ -69,7 +69,7 @@ export function SuwFeaturedProductsSection({ eyebrow, title, description, ctaLab
       </div>
       <div aria-label={eyebrow || content.eyebrow} className={`suw-featured-products__carousel${visibleItems.length === 1 ? " suw-featured-products__carousel--single" : ""}`} data-carousel={visibleItems.length > 1 ? "active" : "static"} onBlur={() => setIsPaused(false)} onClickCapture={(event) => { if (dragRef.current.moved) event.preventDefault(); }} onFocus={() => setIsPaused(true)} onMouseEnter={() => setIsPaused(true)} onMouseLeave={() => setIsPaused(false)} onPointerCancel={handlePointerEnd} onPointerDown={handlePointerDown} onPointerMove={handlePointerMove} onPointerUp={handlePointerEnd} ref={trackRef} role="region">
         {carouselItems.map((item, index) => {
-          const image = <img alt={item.alt || content.eyebrow} className="suw-featured-products__image" draggable={false} src={resolveAssetUrl(item.image || "")} />;
+          const image = <img alt={item.alt || content.eyebrow} className="suw-featured-products__image" decoding="async" draggable={false} loading="lazy" src={resolveAssetUrl(item.image || "")} />;
           return <article className="suw-featured-products__card" key={`${item.id}-${index}`}>{item.link ? (isExternalLink(item.link) ? <a className="suw-featured-products__card-link" href={resolveHref(item.link)} rel="noreferrer" target="_blank">{image}</a> : <Link className="suw-featured-products__card-link" href={resolveHref(item.link)}>{image}</Link>) : image}</article>;
         })}
       </div>

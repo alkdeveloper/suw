@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import type { CSSProperties } from "react";
-
 import { cn } from "@/src/lib/cn";
 import { resolveCmsMediaUrl, resolvePublicAssetPath } from "@/src/lib/assets";
+
+const DEFAULT_HERO_IMAGE = "/images/home-hero-production.png";
+const DEFAULT_HERO_IMAGE_WEBP = "/images/home-hero-production.webp";
 
 function ScrollIndicator({ locale }: { locale: "tr" | "en" }) {
   const label = locale === "tr" ? "KAYDIR" : "SCROLL";
@@ -76,8 +77,14 @@ export function HomeHeroSection({
 }: HomeHeroSectionProps) {
   const resolvedImageSrc =
     resolveCmsMediaUrl(imageSrc) ??
-    resolvePublicAssetPath("/images/home-hero-production.png");
+    resolvePublicAssetPath(DEFAULT_HERO_IMAGE);
   const resolvedMobileImageSrc = resolveCmsMediaUrl(mobileImageSrc) ?? resolvedImageSrc;
+  const resolvedWebpSrc = imageSrc
+    ? undefined
+    : resolvePublicAssetPath(DEFAULT_HERO_IMAGE_WEBP);
+  const resolvedMobileWebpSrc = mobileImageSrc
+    ? undefined
+    : resolvedWebpSrc;
   const resolvedTitle =
     title || "BUILT FOR WORK.";
 
@@ -88,17 +95,25 @@ export function HomeHeroSection({
         locale === "tr" && "home-hero--tr",
         className,
       )}
-      style={
-        {
-          "--home-hero-bg": `url("${resolvedImageSrc}")`,
-          "--home-hero-bg-mobile": `url("${resolvedMobileImageSrc}")`,
-        } as CSSProperties
-      }
     >
-      <div
-        aria-hidden="true"
-        className="home-hero__background"
-      />
+      <picture aria-hidden="true" className="home-hero__background">
+        {resolvedMobileWebpSrc ? (
+          <source media="(max-width: 767px)" srcSet={resolvedMobileWebpSrc} type="image/webp" />
+        ) : null}
+        {resolvedMobileImageSrc !== resolvedImageSrc ? (
+          <source media="(max-width: 767px)" srcSet={resolvedMobileImageSrc} />
+        ) : null}
+        {resolvedWebpSrc ? <source srcSet={resolvedWebpSrc} type="image/webp" /> : null}
+        <img
+          alt=""
+          decoding="async"
+          fetchPriority="high"
+          height={941}
+          loading="eager"
+          src={resolvedImageSrc}
+          width={1672}
+        />
+      </picture>
 
       <div
         aria-hidden="true"

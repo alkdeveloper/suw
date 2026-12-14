@@ -61,7 +61,7 @@ export function SuwProductsGridSection({ locale, groups, products = [], categori
               <h2>{selectedCategory.name}</h2>
               {selectedCategory.description ? <p>{selectedCategory.description}</p> : null}
             </div>
-            {selectedCategory.header_image ? <img alt="" className="suw-products-grid__category-image" src={resolveAssetUrl(selectedCategory.header_image)} /> : null}
+            {selectedCategory.header_image ? <img alt="" className="suw-products-grid__category-image" decoding="async" loading="lazy" src={resolveAssetUrl(selectedCategory.header_image)} /> : null}
           </header>
         ) : null}
 
@@ -80,6 +80,8 @@ export function SuwProductsGridSection({ locale, groups, products = [], categori
                       ? <img
                           alt={card.name}
                           className={isCategory ? "suw-products-grid__image" : "suw-products-grid__image suw-products-grid__image--product"}
+                          decoding="async"
+                          loading="lazy"
                           src={resolveAssetUrl(image)}
                         />
                       : <span aria-hidden="true" className="suw-products-grid__image-placeholder" />}

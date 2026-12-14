@@ -125,7 +125,13 @@ export function HomeActivitySliderSection({
               {item.imageSrc ? (
                 <picture>
                   {item.mobileImageSrc ? <source media="(max-width: 600px)" srcSet={resolveAssetUrl(item.mobileImageSrc)} /> : null}
-                  <img alt={item.imageAlt} className="home-activity-slider__image" src={resolveAssetUrl(item.imageSrc)} />
+                  <img
+                    alt={item.imageAlt}
+                    className="home-activity-slider__image"
+                    decoding="async"
+                    loading={index < 3 ? "eager" : "lazy"}
+                    src={resolveAssetUrl(item.imageSrc)}
+                  />
                 </picture>
               ) : null}
 
