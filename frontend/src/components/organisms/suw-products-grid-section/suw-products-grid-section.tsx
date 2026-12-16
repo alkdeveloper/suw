@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Fragment } from "react";
 
-import { resolveAssetUrl } from "@/src/lib/assets";
+import { resolveAssetUrl, responsiveImageSrcSet } from "@/src/lib/assets";
 import type { SupportedLocale } from "@/src/lib/locale";
 import { withLocalePath } from "@/src/lib/locale";
 import type { ProductCategory, ProductGroup, ProductSummary } from "@/src/lib/products";
@@ -82,7 +82,9 @@ export function SuwProductsGridSection({ locale, groups, products = [], categori
                           className={isCategory ? "suw-products-grid__image" : "suw-products-grid__image suw-products-grid__image--product"}
                           decoding="async"
                           loading="lazy"
+                          sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1199px) 50vw, 335px"
                           src={resolveAssetUrl(image)}
+                          srcSet={responsiveImageSrcSet(image)}
                         />
                       : <span aria-hidden="true" className="suw-products-grid__image-placeholder" />}
                     <span className="suw-products-grid__product-number">{String(index + 1).padStart(2, "0")}</span>

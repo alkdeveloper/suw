@@ -82,6 +82,20 @@ export function resolveAssetUrl(value: string) {
   return resolveCmsMediaUrl(value) ?? value;
 }
 
+export function responsiveImageSrcSet(value: string) {
+  const resolved = resolveAssetUrl(value);
+  // Renditions exist only for CMS media (not public/static assets, SVG or GIF).
+  if (!resolved.includes("/media/") || /\.(svg|gif)(\?|#|$)/i.test(resolved)) {
+    return undefined;
+  }
+  const match = resolved.match(/^(.*)\.[^.\/?]+(\?[^#]*)?(#.*)?$/);
+  if (!match) {
+    return undefined;
+  }
+  const [, stem, query = "", hash = ""] = match;
+  return `${stem}-400w.webp${query}${hash} 400w, ${stem}-800w.webp${query}${hash} 800w`;
+}
+
 export function resolveCmsMediaUrls<T>(value: T): T {
   if (typeof value === "string") {
     if (

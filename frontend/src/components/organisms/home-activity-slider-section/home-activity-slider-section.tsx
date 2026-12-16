@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 
-import { resolveAssetUrl } from "@/src/lib/assets";
+import { resolveAssetUrl, responsiveImageSrcSet } from "@/src/lib/assets";
 import Link from "next/link";
 
 type HomeActivityItem = {
@@ -130,7 +130,9 @@ export function HomeActivitySliderSection({
                     className="home-activity-slider__image"
                     decoding="async"
                     loading={index < 3 ? "eager" : "lazy"}
+                    sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1199px) 50vw, 335px"
                     src={resolveAssetUrl(item.imageSrc)}
+                    srcSet={responsiveImageSrcSet(item.imageSrc)}
                   />
                 </picture>
               ) : null}
